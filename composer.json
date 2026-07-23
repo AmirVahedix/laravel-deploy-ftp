@@ -1,0 +1,29 @@
+{
+    "name": "amirvahedi/laravel-deploy-ftp",
+    "description": "A Laravel package to deploy files modified in Git to an FTP server based on commits, tags, or git status.",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Amir Vahedi"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/console": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AmirVahedi\\DeployFtp\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AmirVahedi\\DeployFtp\\DeployFtpServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
