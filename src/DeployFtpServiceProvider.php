@@ -1,8 +1,8 @@
 <?php
 
-namespace AmirVahedi\DeployFtp;
+namespace AmirVahedix\DeployFtp;
 
-use AmirVahedi\DeployFtp\Commands\DeployFtpCommand;
+use AmirVahedix\DeployFtp\Commands\DeployFtpCommand;
 use Illuminate\Support\ServiceProvider;
 
 class DeployFtpServiceProvider extends ServiceProvider

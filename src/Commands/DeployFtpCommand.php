@@ -1,6 +1,6 @@
 <?php
 
-namespace AmirVahedi\DeployFtp\Commands;
+namespace AmirVahedix\DeployFtp\Commands;
 
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;

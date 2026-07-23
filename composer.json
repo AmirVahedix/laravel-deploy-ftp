@@ -1,5 +1,5 @@
 {
-    "name": "amirvahedi/laravel-deploy-ftp",
+    "name": "amirvahedix/laravel-deploy-ftp",
     "description": "A Laravel package to deploy files modified in Git to an FTP server based on commits, tags, or git status.",
     "license": "MIT",
     "authors": [
@@ -14,13 +14,13 @@
     },
     "autoload": {
         "psr-4": {
-            "AmirVahedi\\DeployFtp\\": "src/"
+            "AmirVahedix\\DeployFtp\\": "src/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "AmirVahedi\\DeployFtp\\DeployFtpServiceProvider"
+                "AmirVahedix\\DeployFtp\\DeployFtpServiceProvider"
             ]
         }
     },
