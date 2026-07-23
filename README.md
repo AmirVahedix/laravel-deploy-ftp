@@ -1,7 +1,7 @@
 # Laravel FTP Deploy (`amirvahedix/laravel-deploy-ftp`)
 
-[![Latest Stable Version](https://poser.pugx.org/amirvahedi/laravel-deploy-ftp/v/stable)](https://packagist.org/packages/amirvahedi/laravel-deploy-ftp)
-[![License](https://poser.pugx.org/amirvahedi/laravel-deploy-ftp/license)](https://packagist.org/packages/amirvahedi/laravel-deploy-ftp)
+[![Latest Stable Version](https://poser.pugx.org/amirvahedix/laravel-deploy-ftp/v/stable)](https://packagist.org/packages/amirvahedix/laravel-deploy-ftp)
+[![License](https://poser.pugx.org/amirvahedix/laravel-deploy-ftp/license)](https://packagist.org/packages/amirvahedix/laravel-deploy-ftp)
 
 A lightweight Laravel package to deploy files modified in Git (plus compiled assets like `public/build`) to any shared hosting or server via FTP/FTPS.
 
@@ -18,7 +18,7 @@ A lightweight Laravel package to deploy files modified in Git (plus compiled ass
 Install the package via Composer in any Laravel project:
 
 ```bash
-composer require amirvahedi/laravel-deploy-ftp
+composer require amirvahedix/laravel-deploy-ftp
 ```
 
 *(The package uses Laravel Service Discovery and will automatically register the `deploy:ftp` Artisan command).*
