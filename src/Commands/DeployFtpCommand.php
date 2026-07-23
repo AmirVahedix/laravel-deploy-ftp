@@ -7,25 +7,36 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Process;
 
-#[Signature('deploy:ftp 
-    {--from= : The starting Git commit or tag to diff from} 
-    {--to=HEAD : The ending Git commit to diff to} 
-    {--all : Deploy all tracked files (initial deploy)} 
-    {--status : Deploy modified and untracked files from git status} 
-    {--dry-run : Print the list of files to upload without uploading them} 
-    {--host= : FTP Host} 
-    {--user= : FTP Username} 
-    {--password= : FTP Password} 
-    {--port= : FTP Port (defaults to 21)} 
-    {--ssl : Use SSL/TLS connection (FTPS)} 
-    {--root= : FTP root directory path (e.g. /public_html)} 
-    {--tag= : The Git tag name to track the last deployed commit} 
-    {--push : Push the deployment tag to the remote git origin}
-    {--exclude= : Additional comma-separated files or directory paths to exclude}
-')]
-#[Description('Deploys files modified in Git to a shared hosting server via FTP')]
 class DeployFtpCommand extends Command
 {
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'deploy:ftp 
+        {--from= : The starting Git commit or tag to diff from} 
+        {--to=HEAD : The ending Git commit to diff to} 
+        {--all : Deploy all tracked files (initial deploy)} 
+        {--status : Deploy modified and untracked files from git status} 
+        {--dry-run : Print the list of files to upload without uploading them} 
+        {--host= : FTP Host} 
+        {--user= : FTP Username} 
+        {--password= : FTP Password} 
+        {--port= : FTP Port (defaults to 21)} 
+        {--ssl : Use SSL/TLS connection (FTPS)} 
+        {--root= : FTP root directory path (e.g. /public_html)} 
+        {--tag= : The Git tag name to track the last deployed commit} 
+        {--push : Push the deployment tag to the remote git origin}
+        {--exclude= : Additional comma-separated files or directory paths to exclude}';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Deploys files modified in Git to a shared hosting server via FTP';
+
     /**
      * Execute the console command.
      */
