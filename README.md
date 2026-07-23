@@ -1,4 +1,4 @@
-# Laravel FTP Deploy (`amirvahedi/laravel-deploy-ftp`)
+# Laravel FTP Deploy (`amirvahedix/laravel-deploy-ftp`)
 
 [![Latest Stable Version](https://poser.pugx.org/amirvahedi/laravel-deploy-ftp/v/stable)](https://packagist.org/packages/amirvahedi/laravel-deploy-ftp)
 [![License](https://poser.pugx.org/amirvahedi/laravel-deploy-ftp/license)](https://packagist.org/packages/amirvahedi/laravel-deploy-ftp)
