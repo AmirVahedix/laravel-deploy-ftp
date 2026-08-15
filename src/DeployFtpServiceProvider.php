@@ -3,6 +3,7 @@
 namespace AmirVahedix\DeployFtp;
 
 use AmirVahedix\DeployFtp\Commands\DeployFtpCommand;
+use AmirVahedix\DeployFtp\Commands\DeployFtpEditCommand;
 use Illuminate\Support\ServiceProvider;
 
 class DeployFtpServiceProvider extends ServiceProvider
@@ -23,6 +24,7 @@ class DeployFtpServiceProvider extends ServiceProvider
         if ($this->app->runningInConsole()) {
             $this->commands([
                 DeployFtpCommand::class,
+                DeployFtpEditCommand::class,
             ]);
 
             $this->publishes([

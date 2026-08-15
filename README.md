@@ -12,6 +12,7 @@ A lightweight Laravel package to deploy files modified in Git (plus compiled ass
 - 🛑 **Exclusions**: Automatically excludes sensitive `.env` files, `.git/`, `vendor/`, `node_modules/`, and custom specified paths.
 - ⚙️ **Config & `.env` driven**: Easily configured via `config/deploy-ftp.php` or `.env` variables.
 - 🧪 **Dry-run mode**: Preview files to be uploaded before performing actual transfer.
+- ✏️ **Remote File Editing**: Download and edit any file on the remote FTP host using `vim` (or a custom editor) and re-upload automatically on save.
 
 ## Installation
 
@@ -21,7 +22,7 @@ Install the package via Composer in any Laravel project:
 composer require amirvahedix/laravel-deploy-ftp
 ```
 
-*(The package uses Laravel Service Discovery and will automatically register the `deploy:ftp` Artisan command).*
+*(The package uses Laravel Service Discovery and will automatically register the `deploy:ftp` and `deploy:ftp-edit` Artisan commands).*
 
 ## Configuration
 
@@ -47,13 +48,15 @@ FTP_DEPLOY_TAG=deployed-latest
 
 ## Usage
 
+### 1. FTP Deployment (`deploy:ftp`)
+
 Run the deployment command:
 
 ```bash
 php artisan deploy:ftp
 ```
 
-### Command Options
+#### Command Options
 
 | Option | Description |
 |---|---|
@@ -72,7 +75,7 @@ php artisan deploy:ftp
 | `--push` | Push the deployment Git tag to remote Git origin |
 | `--exclude=PATH` | Comma-separated list of additional files/directories to exclude |
 
-### Examples
+#### Examples
 
 **Simulate a full deployment (Dry Run):**
 ```bash
@@ -87,6 +90,41 @@ php artisan deploy:ftp --status
 **Deploy diff between `HEAD~2` and `HEAD`:**
 ```bash
 php artisan deploy:ftp --from=HEAD~2 --to=HEAD
+```
+
+### 2. Remote File Editor (`deploy:ftp-edit`)
+
+Edit a file directly on the remote FTP host using `vim` (or any configured editor) and automatically re-upload it when saved:
+
+```bash
+php artisan deploy:ftp-edit path/to/remote-file.php
+```
+
+If the file path argument is omitted, the command will interactively prompt you to enter the remote file path.
+
+#### Command Options
+
+| Option | Description |
+|---|---|
+| `file` | Relative path of the remote file to edit |
+| `--editor=EDITOR` | The text editor binary to use (default: `vim`) |
+| `--host=HOST` | Override FTP host |
+| `--user=USER` | Override FTP username |
+| `--password=PASS` | Override FTP password |
+| `--port=PORT` | Override FTP port (default: `21`) |
+| `--ssl` | Connect using SSL/TLS (FTPS) |
+| `--root=PATH` | FTP remote root folder (e.g. `/public_html`) |
+
+#### Examples
+
+**Edit a remote file using Vim:**
+```bash
+php artisan deploy:ftp-edit .env
+```
+
+**Edit a remote file using Nano or another editor:**
+```bash
+php artisan deploy:ftp-edit config/app.php --editor=nano
 ```
 
 ## License
