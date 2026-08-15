@@ -43,18 +43,8 @@ class DeployFtpEditCommand extends Command
         $ssl = $this->option('ssl') || config('deploy-ftp.ssl', env('FTP_DEPLOY_SSL', false));
         $root = $this->option('root') ?: config('deploy-ftp.root', env('FTP_DEPLOY_ROOT', '/'));
 
-        if (empty($host)) {
-            $host = $this->ask('Enter FTP Host');
-        }
-        if (empty($user)) {
-            $user = $this->ask('Enter FTP Username');
-        }
-        if (empty($password)) {
-            $password = $this->secret('Enter FTP Password');
-        }
-
         if (empty($host) || empty($user) || empty($password)) {
-            $this->error('FTP Host, Username, and Password are required.');
+            $this->error('FTP Host, Username, and Password are required in config/deploy-ftp.php or .env file.');
 
             return 1;
         }
@@ -193,8 +183,59 @@ class DeployFtpEditCommand extends Command
 
     /**
      * Open file with specified CLI editor attached to standard TTY streams.
+     * Falls back to nano if preferred editor cannot be opened or is missing.
      */
-    protected function openEditor(string $editor, string $filePath): int
+    protected function openEditor(string $preferredEditor, string $filePath): int
+    {
+        $editor = $this->resolveEditor($preferredEditor);
+
+        $exitCode = $this->runProcessEditor($editor, $filePath);
+
+        if ($exitCode === 127 && $editor !== 'nano' && $this->isExecutableAvailable('nano')) {
+            $this->warn("Editor '{$editor}' failed to open. Falling back to 'nano'...");
+            $editor = 'nano';
+            $exitCode = $this->runProcessEditor($editor, $filePath);
+        }
+
+        return $exitCode;
+    }
+
+    /**
+     * Resolve the editor to use, checking if preferred editor is available or falling back to nano.
+     */
+    protected function resolveEditor(string $preferredEditor): string
+    {
+        if ($this->isExecutableAvailable($preferredEditor)) {
+            return $preferredEditor;
+        }
+
+        if ($preferredEditor !== 'nano' && $this->isExecutableAvailable('nano')) {
+            $this->warn("Editor '{$preferredEditor}' could not be found. Falling back to 'nano'...");
+
+            return 'nano';
+        }
+
+        return $preferredEditor;
+    }
+
+    /**
+     * Check if a CLI executable is available on the system PATH.
+     */
+    protected function isExecutableAvailable(string $binary): bool
+    {
+        $command = windows_os()
+            ? 'where '.escapeshellarg($binary).' 2>NUL'
+            : 'command -v '.escapeshellarg($binary).' 2>/dev/null';
+
+        $output = @shell_exec($command);
+
+        return ! empty(trim((string) $output));
+    }
+
+    /**
+     * Launch the editor binary process.
+     */
+    protected function runProcessEditor(string $editor, string $filePath): int
     {
         $descriptors = [
             0 => STDIN,

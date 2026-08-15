@@ -64,18 +64,8 @@ class DeployFtpCommand extends Command
         $ssl = $this->option('ssl') || config('deploy-ftp.ssl', env('FTP_DEPLOY_SSL', false));
         $root = $this->option('root') ?: config('deploy-ftp.root', env('FTP_DEPLOY_ROOT', '/'));
 
-        if (empty($host)) {
-            $host = $this->ask('Enter FTP Host');
-        }
-        if (empty($user)) {
-            $user = $this->ask('Enter FTP Username');
-        }
-        if (empty($password)) {
-            $password = $this->secret('Enter FTP Password');
-        }
-
         if (empty($host) || empty($user) || empty($password)) {
-            $this->error('FTP Host, Username, and Password are required.');
+            $this->error('FTP Host, Username, and Password are required in config/deploy-ftp.php or .env file.');
 
             return 1;
         }
